@@ -1,0 +1,1 @@
+Contiene las reglas arquitectónicas y de desarrollo obligatorias del proyecto, organizadas por categorías como rutas, vistas, componentes, servicios, stores, interfaces, DTOs, LocalStorage, autenticación y formularios. Estas reglas determinan cómo debe implementarse cada funcionalidad y serán utilizadas por el arquitecto durante la revisión de commits y Pull Requests.

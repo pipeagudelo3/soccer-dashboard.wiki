@@ -1,0 +1,1 @@
+Página destinada a documentar los requisitos correspondientes a los elementos 1 a 4 del entregable de la asignatura. Aquí se incluirán las evidencias, decisiones, enlaces y demás información necesaria para demostrar el cumplimiento de esos puntos

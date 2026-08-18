@@ -1,0 +1,1 @@
+Define las convenciones que todos los integrantes deben seguir al escribir código. Incluye reglas de formato, nombres de variables, funciones, clases y archivos, uso de TypeScript, organización de importaciones y configuración de Prettier. Su objetivo es mantener un código uniforme, legible y fácil de revisar.

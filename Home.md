@@ -1,24 +1,23 @@
-# Dashboard de Fútbol
+# Football Dashboard
 
-Dashboard de Fútbol es una aplicación web desarrollada con Vue.js 3 para consultar, organizar y visualizar información relacionada con equipos, jugadores, partidos y estadísticas de fútbol.
+Football Dashboard is a web application developed with Vue.js 3 for accessing, organizing, and visualizing information related to football teams, players, matches, and statistics.
 
-El proyecto se desarrolla como una aplicación SPA utilizando TypeScript, Vue Router, Pinia y LocalStorage. La aplicación contará además con visualizaciones mediante Chart.js y una segunda librería gráfica seleccionada por el equipo.
+The project is being developed as a Single-Page Application (SPA) using TypeScript, Vue Router, Pinia, and LocalStorage. The application will also include data visualizations using Chart.js and a second charting library selected by the team.
 
-## Integrantes
+## Team Members
 
-- Felipe Agudelo — Arquitecto
-- José Miguel Sanchez — Desarrollador
-- Juan Pablo Corena — Desarrollador
+* Felipe Agudelo — Architect
+* José Miguel Sanchez — Developer
+* Juan Pablo Corena — Developer
 
+## Documentation
 
-## Documentación
+* Deliverable
+* Programming Style Guide
+* Programming Rules
 
-- Entregable
-- Guía de estilo de programación
-- Reglas de programación
+## Repository
 
-## Repositorio
-
-Repositorio público del proyecto:
+Public project repository:
 
 https://github.com/pipeagudelo3/dashboard-futbol

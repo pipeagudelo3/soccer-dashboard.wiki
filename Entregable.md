@@ -1,61 +1,61 @@
-# Entregable
+# Deliverable
 
-Esta página contiene la documentación y evidencias correspondientes a los primeros elementos del entregable del proyecto Dashboard de Fútbol.
+This page contains the documentation and supporting evidence corresponding to the first components of the Football Dashboard project deliverable.
 
-## 1. Repositorio público en GitHub
+## 1. Public GitHub Repository
 
-Se creó un repositorio público para el desarrollo colaborativo del proyecto.
+A public repository was created to support the collaborative development of the project.
 
-**Repositorio:**
+**Repository:**
 
 https://github.com/pipeagudelo3/dashboard-futbol
 
-## 2. Creación del proyecto Vue.js 3
+## 2. Vue.js 3 Project Setup
 
-El repositorio fue clonado localmente y dentro de él se creó un proyecto utilizando Vue.js 3.
+The repository was cloned locally, and a Vue.js 3 project was created within it.
 
-El proyecto fue configurado inicialmente con tecnologías utilizadas durante el curso:
+The project was initially configured with the technologies used throughout the course:
 
-- Vue.js 3
-- TypeScript
-- Vue Router
-- Pinia
-- Vite
-- Prettier
+* Vue.js 3
+* TypeScript
+* Vue Router
+* Pinia
+* Vite
+* Prettier
 
-Luego se realizó el primer commit y se publicó el proyecto en GitHub.
+The initial commit was then created, and the project was published to GitHub.
 
-**Primer commit:**
+**Initial commit:**
 
 `Initial Vue 3 project setup`
 
-## 3. Trabajo colaborativo
+## 3. Collaborative Development
 
-El repositorio será compartido con todos los integrantes del equipo para permitir el desarrollo colaborativo.
+The repository will be shared with all team members to enable collaborative development.
 
-Cada integrante trabajará en funcionalidades previamente asignadas y registradas en GitHub Projects.
+Each team member will work on previously assigned features and tasks tracked through GitHub Projects.
 
-El trabajo se realizará utilizando ramas independientes y Pull Requests para evitar modificaciones directas no revisadas sobre la rama principal.
+Development will be carried out using separate branches and Pull Requests to prevent unreviewed changes from being made directly to the main branch.
 
-## 4. Distribución de funcionalidades
+## 4. Feature Distribution
 
-Las funcionalidades serán divididas entre los integrantes del equipo mediante GitHub Projects.
+The project's features will be distributed among team members using GitHub Projects.
 
-Cada tarea tendrá:
+Each task will include:
 
-- Descripción.
-- Responsable.
-- Estado.
-- Funcionalidad relacionada.
+* Description.
+* Assignee.
+* Status.
+* Related feature.
 
-El arquitecto del proyecto será responsable de:
+The project architect will be responsible for:
 
-- Definir la arquitectura general.
-- Mantener la documentación.
-- Revisar el código desarrollado por los integrantes.
-- Revisar commits y Pull Requests.
-- Verificar el cumplimiento de la guía de estilo.
-- Verificar el cumplimiento de las reglas de programación.
-- Aprobar o rechazar cambios antes de integrarlos a la rama principal.
+* Defining the overall project architecture.
+* Maintaining the project documentation.
+* Reviewing the code developed by team members.
+* Reviewing commits and Pull Requests.
+* Ensuring compliance with the Programming Style Guide.
+* Ensuring compliance with the Programming Rules.
+* Approving or rejecting changes before they are merged into the main branch.
 
-La distribución específica de funcionalidades será documentada una vez se definan todas las páginas del sistema.
+The specific distribution of features will be documented once all system pages have been defined.

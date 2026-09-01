@@ -1,36 +1,29 @@
-# Programming Style Guide
+---
 
-## 1. Purpose
+## 1. Sources of Truth
 
-This guide defines the programming conventions and project rules that every team member must follow while developing the Football Dashboard.
+All implementations must remain consistent with:
 
-The objective is to maintain code that is:
+1. The approved UML class diagram.
+2. The Programming Style Guide.
+3. The current project architecture.
+4. The approved tasks in GitHub Projects.
 
-- Consistent.
-- Readable.
-- Maintainable.
-- Easy to review.
-- Easy to modify.
-- Properly typed.
-- Aligned with the practices covered during the course.
-- Consistent with the approved class diagram.
+The UML class diagram is the source of truth for:
 
-All code added to the repository must follow these rules before a `push` is performed.
+- Domain entities.
+- Property names.
+- Property types.
+- Entity relationships.
+- CRUD responsibilities.
+
+If a task requires an entity or property that is not present in the UML diagram, implementation must stop until the team formally reviews and updates the model.
 
 ---
 
-## 2. Sources of Truth
+## 2. Approved Domain Model
 
-The project must remain consistent with the following sources:
-
-1. The approved class diagram.
-2. This Programming Style Guide.
-3. The current project architecture.
-4. The tasks registered in GitHub Projects.
-
-The approved class diagram is the source of truth for domain entities, properties, types, relationships, and CRUD responsibilities.
-
-The application contains exactly four persisted domain entities:
+The application will persist exactly four domain entities:
 
 ```text
 User
@@ -39,9 +32,15 @@ Player
 MatchStats
 ```
 
-Statistics, General Dashboard, and Team Comparison are calculated views. They are not additional persisted entities.
+The following are calculated pages or presentations and must not be persisted as separate entities:
 
-The following entities or properties must not be introduced unless the class diagram is formally updated:
+```text
+General Dashboard
+Statistics
+Team Comparison
+```
+
+Entities such as the following must not be introduced unless the UML diagram is formally updated:
 
 ```text
 Competition
@@ -50,71 +49,123 @@ Season
 Standings
 Statistics
 Match
-Coach
-City
+```
+
+Properties such as the following must not be added to an entity unless the UML diagram is updated:
+
+```text
+coach
+city
+competition
 isActive
 matchStatus
+referee
+season
 ```
-
-If a new functional requirement needs a property or entity that is not present in the class diagram, the team must update and approve the model before implementing it.
 
 ---
 
-## 3. Base Technologies
+## 3. Canonical Entity Contracts
 
-The project will primarily use:
+### 3.1 User
 
-- Vue.js 3.
-- TypeScript.
-- Composition API.
-- Single File Components.
-- Vue Router.
-- Pinia.
-- LocalStorage.
-- Vite.
-- Tailwind CSS.
-- Chart.js.
-- A second visual JavaScript library selected by the team.
-- Prettier.
-- Git and GitHub.
-- GitHub Projects.
+User must contain exactly the approved properties:
 
-New libraries must not be added when the functionality can reasonably be implemented with technologies already used by the project. Any new dependency must first be discussed and approved by the team.
+| Property | Type |
+| --- | --- |
+| `id` | `string` |
+| `name` | `string` |
+| `email` | `string` |
+| `password` | `string` |
+| `role` | `string` |
+| `createdAt` | `datetime` |
+| `updatedAt` | `datetime` |
+
+### 3.2 Team
+
+Team must contain exactly the approved properties:
+
+| Property | Type |
+| --- | --- |
+| `id` | `string` |
+| `name` | `string` |
+| `logoURL` | `string` |
+| `country` | `string` |
+| `stadium` | `string` |
+| `foundedDate` | `date` |
+| `createdAt` | `datetime` |
+| `updatedAt` | `datetime` |
+
+### 3.3 Player
+
+Player must contain exactly the approved properties:
+
+| Property | Type |
+| --- | --- |
+| `id` | `string` |
+| `name` | `string` |
+| `imageURL` | `string` |
+| `position` | `string` |
+| `dateOfBirth` | `date` |
+| `nationality` | `string` |
+| `height` | `int` |
+| `weight` | `int` |
+| `jerseyNumber` | `int` |
+| `status` | `string` |
+| `team` | `Team`, nullable |
+| `matchesPlayed` | `int` |
+| `minutesPlayed` | `int` |
+| `goals` | `int` |
+| `assists` | `int` |
+| `yellowCards` | `int` |
+| `redCards` | `int` |
+| `foulsCommitted` | `int` |
+| `foulsSuffered` | `int` |
+| `passes` | `int` |
+| `keyPasses` | `int` |
+| `shots` | `int` |
+| `shotsOnTarget` | `int` |
+| `tackles` | `int` |
+| `interceptions` | `int` |
+| `dribbles` | `int` |
+| `dribblesSuccess` | `int` |
+| `duelsWon` | `int` |
+| `duelsLost` | `int` |
+| `createdAt` | `datetime` |
+| `updatedAt` | `datetime` |
+
+### 3.4 MatchStats
+
+MatchStats must contain exactly the approved properties:
+
+| Property | Type |
+| --- | --- |
+| `id` | `string` |
+| `date` | `date` |
+| `homeTeam` | `Team` |
+| `awayTeam` | `Team` |
+| `goalsHomeTeam` | `int` |
+| `goalsAwayTeam` | `int` |
+| `stadium` | `string` |
+| `attendance` | `int` |
+| `createdAt` | `datetime` |
+| `updatedAt` | `datetime` |
 
 ---
 
-## 4. Automatic Formatting with Prettier
+## 4. Type Mapping Rules
 
-All team members must use the same Prettier configuration.
+The UML types must be implemented as follows:
 
-The `.prettierrc.json` file must contain:
+| UML type | TypeScript | LocalStorage representation |
+| --- | --- | --- |
+| `string` | `string` | JSON string |
+| `int` | `number` | JSON number |
+| `date` | `string` | ISO date: `YYYY-MM-DD` |
+| `datetime` | `string` | ISO 8601 datetime |
+| Nullable relationship | `Type \| null` | Object or `null` |
 
-```json
-{
-  "$schema": "https://json.schemastore.org/prettierrc",
-  "semi": true,
-  "singleQuote": true,
-  "printWidth": 100
-}
-```
-
-Before performing a `push`, run:
-
-```bash
-npm run format
-```
-
-Manual formatting must not be used to produce a style different from the one generated by Prettier.
-
----
-
-## 5. TypeScript
-
-TypeScript is mandatory for application logic.
-
-### 5.1 Type safety
-
-Function parameters and return values must be explicitly typed whenever TypeScript cannot clearly infer the contract.
+All entity identifiers must use `string`.
 
 Correct:
 
@@ -124,416 +175,93 @@ static getUserById(id: string): UserInterface | undefined {
 }
 ```
 
-Avoid:
+Incorrect:
 
 ```ts
-static getUserById(id: any): any {
+static getUserById(id: number): UserInterface | undefined {
   // ...
 }
 ```
 
-The use of `any` must be avoided unless there is a clearly documented technical reason. When the exact type is not yet known, prefer `unknown` and validate it before use.
-
-### 5.2 UML-to-TypeScript mapping
-
-| UML type | TypeScript representation | Persistence format |
-| --- | --- | --- |
-| `string` | `string` | JSON string |
-| `int` | `number` | JSON number |
-| `date` | `string` | ISO date: `YYYY-MM-DD` |
-| `datetime` | `string` | ISO 8601 datetime |
-| Nullable relationship | `Type \| null` | Object or `null` |
-
-Values represented as `int` must be validated with `Number.isInteger(value)`. Dates and datetimes must use consistent ISO formats so they can be safely stored and restored from LocalStorage.
+Values defined as `int` must be represented as `number` and validated with `Number.isInteger()` when they enter the application.
 
 ---
 
-## 6. Canonical Domain Interfaces
+## 5. Relationship Rules
 
-The main data structures must be defined as TypeScript interfaces in:
-
-```text
-src/interfaces/
-```
-
-Their names and fields must match the approved class diagram.
-
-### 6.1 User
-
-```ts
-export interface UserInterface {
-  id: string;
-  name: string;
-  email: string;
-  password: string;
-  role: string;
-  createdAt: string;
-  updatedAt: string;
-}
-```
-
-### 6.2 Team
-
-```ts
-export interface TeamInterface {
-  id: string;
-  name: string;
-  logoURL: string;
-  country: string;
-  stadium: string;
-  foundedDate: string;
-  createdAt: string;
-  updatedAt: string;
-}
-```
-
-### 6.3 Player
-
-```ts
-import type { TeamInterface } from '@/interfaces/TeamInterface.js';
-
-export interface PlayerInterface {
-  id: string;
-  name: string;
-  imageURL: string;
-  position: string;
-  dateOfBirth: string;
-  nationality: string;
-  height: number;
-  weight: number;
-  jerseyNumber: number;
-  status: string;
-  team: TeamInterface | null;
-  matchesPlayed: number;
-  minutesPlayed: number;
-  goals: number;
-  assists: number;
-  yellowCards: number;
-  redCards: number;
-  foulsCommitted: number;
-  foulsSuffered: number;
-  passes: number;
-  keyPasses: number;
-  shots: number;
-  shotsOnTarget: number;
-  tackles: number;
-  interceptions: number;
-  dribbles: number;
-  dribblesSuccess: number;
-  duelsWon: number;
-  duelsLost: number;
-  createdAt: string;
-  updatedAt: string;
-}
-```
-
-### 6.4 MatchStats
-
-```ts
-import type { TeamInterface } from '@/interfaces/TeamInterface.js';
-
-export interface MatchStatsInterface {
-  id: string;
-  date: string;
-  homeTeam: TeamInterface;
-  awayTeam: TeamInterface;
-  goalsHomeTeam: number;
-  goalsAwayTeam: number;
-  stadium: string;
-  attendance: number;
-  createdAt: string;
-  updatedAt: string;
-}
-```
-
----
-
-## 7. Domain Relationships
-
-The relationships from the class diagram must be preserved.
-
-### Team and Player
+### 5.1 Team and Player
 
 - One Team can have zero or many Players.
 - One Player can belong to zero or one Team.
 - `Player.team` must allow `null`.
+- A Player must not reference a Team that does not exist.
 
-```ts
-team: TeamInterface | null;
-```
+### 5.2 Team and MatchStats
 
-### Team and MatchStats
-
-- Every MatchStats record has one home Team.
-- Every MatchStats record has one away Team.
-- One Team can participate in zero or many MatchStats records.
+- Each MatchStats record must reference one existing home Team.
+- Each MatchStats record must reference one existing away Team.
 - The home Team and away Team must be different.
+- One Team can participate in zero or many MatchStats records.
 
-Before deleting a Team, the application must verify whether it is referenced by a Player or MatchStats record. CRUD operations must not leave invalid relationships.
+### 5.3 Referential integrity
 
----
+Before deleting a Team, the application must verify whether the Team is referenced by:
 
-## 8. DTOs
+- A Player.
+- A MatchStats record as home Team.
+- A MatchStats record as away Team.
 
-DTOs must be stored in:
-
-```text
-src/dtos/
-```
-
-Generated fields must not be requested from the view when creating an entity:
-
-```text
-id
-createdAt
-updatedAt
-```
-
-### User DTOs
-
-```ts
-import type { UserInterface } from '@/interfaces/UserInterface.js';
-
-export type CreateUserDTO = Omit<UserInterface, 'id' | 'createdAt' | 'updatedAt'>;
-export type UpdateUserDTO = Partial<CreateUserDTO>;
-```
-
-### Team DTOs
-
-```ts
-import type { TeamInterface } from '@/interfaces/TeamInterface.js';
-
-export type CreateTeamDTO = Omit<TeamInterface, 'id' | 'createdAt' | 'updatedAt'>;
-export type UpdateTeamDTO = Partial<CreateTeamDTO>;
-```
-
-### Player DTOs
-
-```ts
-import type { PlayerInterface } from '@/interfaces/PlayerInterface.js';
-
-export type CreatePlayerDTO = Omit<PlayerInterface, 'id' | 'createdAt' | 'updatedAt'>;
-export type UpdatePlayerDTO = Partial<CreatePlayerDTO>;
-```
-
-### MatchStats DTOs
-
-```ts
-import type { MatchStatsInterface } from '@/interfaces/MatchStatsInterface.js';
-
-export type CreateMatchStatsDTO = Omit<
-  MatchStatsInterface,
-  'id' | 'createdAt' | 'updatedAt'
->;
-
-export type UpdateMatchStatsDTO = Partial<CreateMatchStatsDTO>;
-```
-
-The identifier must be received separately by update and delete operations:
-
-```ts
-static updateUser(id: string, user: UpdateUserDTO): void {
-  // ...
-}
-```
+The application must not leave invalid relationships after create, update, or delete operations.
 
 ---
 
-## 9. CRUD, Getters, and Setters
+## 6. CRUD, Getters, and Setters
 
-The class diagram assigns CRUD, getters, and setters responsibilities to the domain classes. Within this Vue architecture, these responsibilities are implemented through interfaces, services, Pinia stores, and reactive access.
+The UML diagram assigns CRUD, getter, and setter responsibilities to the domain classes. In the project architecture, those responsibilities must be implemented through services and Pinia stores.
 
 | UML responsibility | Project implementation |
 | --- | --- |
-| Create | Service and store action |
-| Read | Service and store getter |
-| Update | Service and store action |
-| Delete | Service and store action |
+| Create | Service method and store action |
+| Read | Service method and store getter |
+| Update | Service method and store action |
+| Delete | Service method and store action |
 | Getters | Typed service/store access or computed values |
-| Setters | Validated service/store update operations |
+| Setters | Validated service/store updates |
 
-Unnecessary getter and setter methods must not be created for every interface property.
-
----
-
-## 10. Naming Conventions
-
-### Variables and functions
-
-Use `camelCase`:
-
-```ts
-const currentUser = ref<UserInterface | null>(null);
-const selectedTeam = ref<TeamInterface | null>(null);
-
-function calculateTotalGoals(): number {
-  // ...
-}
-```
-
-### Classes, interfaces, DTOs, and components
-
-Use `PascalCase`:
-
-```text
-UserService
-UserInterface
-CreateUserDTO
-DataTable
-ChartCard
-LoginView
-```
-
-### Views
-
-Every view filename must end in `View`:
-
-```text
-HomeView.vue
-LoginView.vue
-DashboardView.vue
-TeamsView.vue
-PlayersView.vue
-MatchStatsView.vue
-StatisticsView.vue
-TeamComparisonView.vue
-AdminUsersView.vue
-AdminMatchStatsView.vue
-```
-
-### Services
-
-Every service filename must end in `Service`:
-
-```text
-UserService.ts
-AuthService.ts
-TeamService.ts
-PlayerService.ts
-MatchStatsService.ts
-```
-
-### Stores
-
-Store filenames must identify the state they manage:
-
-```text
-authstore.ts
-userstore.ts
-teamstore.ts
-playerstore.ts
-matchstatsstore.ts
-```
-
-Store composables must use the `use` prefix and `Store` suffix:
-
-```ts
-useAuthStore();
-useUserStore();
-useTeamStore();
-usePlayerStore();
-useMatchStatsStore();
-```
-
-### Booleans
-
-Prefer condition names:
-
-```ts
-isAuthenticated
-isAdmin
-hasPermission
-isLoading
-hasError
-```
-
-Boolean naming conventions do not authorize adding properties to the domain model. For example, `isActive` must not be added to User because it is absent from the class diagram.
+Interfaces define the entity contracts. Views must not implement CRUD or persistence directly.
 
 ---
 
-## 11. Imports
-
-Imports must remain organized and unused imports must be removed. Use the `@/` alias instead of unnecessarily long relative paths.
-
-Prefer:
-
-```ts
-import type { UserInterface } from '@/interfaces/UserInterface.js';
-import { UserService } from '@/services/UserService.js';
-```
-
-Avoid:
-
-```ts
-import { UserService } from '../../../services/UserService.js';
-```
-
-Type-only imports must use `import type`.
-
-Recommended order:
-
-1. Vue imports.
-2. External libraries.
-3. Router and stores.
-4. Services.
-5. Type imports.
-6. Components.
-7. Assets.
-
----
-
-## 12. Constants, Variables, Functions, and Comments
-
-Use `const` by default and `let` only when reassignment is necessary. Do not use `var`.
-
-```ts
-const router = useRouter();
-const route = useRoute();
-const userId = String(route.params.id);
-```
-
-A function must have one clear responsibility. Avoid functions that combine persistence, store manipulation, validation, navigation, DOM manipulation, chart configuration, and visual logic.
-
-Comments must explain decisions that are not evident from the code. Avoid comments that merely repeat the code.
-
-Avoid:
-
-```ts
-// Create user
-UserService.createUser(user);
-```
-
----
-
-# Programming Rules
-
-## 13. General Rules
+## 7. General Programming Rules
 
 1. All application logic must use TypeScript.
 2. The use of `any` must be avoided.
 3. Composition API must be used.
 4. Views and components must be Single File Components.
-5. All files must follow the Prettier configuration.
-6. Existing logic must not be duplicated.
-7. Every file must have a clear responsibility.
-8. The Single Responsibility Principle should be applied when reasonable.
-9. Views must not access LocalStorage directly.
-10. New libraries must not be introduced without team approval.
-11. The project architecture must not be changed without team approval.
-12. The domain model must remain consistent with the approved class diagram.
-13. New entity properties must not be added without updating the model.
-14. A `push` must not be performed with compilation errors.
-15. A task must exist in GitHub Projects before implementation begins.
+5. Every Vue view and component with logic must use `<script setup lang="ts">`.
+6. All files must respect the Prettier configuration.
+7. Existing logic must not be duplicated.
+8. Every file must have a clear responsibility.
+9. The Single Responsibility Principle must be applied when reasonable.
+10. Views must not access LocalStorage directly.
+11. New libraries must not be introduced without team approval.
+12. The architecture must not be modified without team approval.
+13. The UML model must not be modified implicitly through code.
+14. Unapproved entities or properties must not be introduced.
+15. A `push` must not be performed with compilation errors.
+16. Every development task must exist in GitHub Projects before implementation begins.
 
 ---
 
-## 14. Views
+## 8. View Rules
 
 Views must be stored in:
 
 ```text
 src/views/
 ```
+
+Every navigable page must be represented by a view.
 
 Every view must:
 
@@ -542,9 +270,10 @@ Every view must:
 - Use `<script setup lang="ts">`.
 - Have a filename ending in `View`.
 - Focus on presentation and user interaction.
-- Delegate data retrieval and modification to services or stores.
+- Delegate querying and modification to services or stores.
 - Avoid direct LocalStorage access.
 - Avoid unnecessary direct DOM manipulation.
+- Avoid implementing reusable domain calculations directly when they belong in a service.
 
 Incorrect:
 
@@ -552,11 +281,11 @@ Incorrect:
 localStorage.setItem('players', JSON.stringify(players));
 ```
 
-Persistence must be handled by the centralized Pinia and LocalStorage configuration.
+Persistence must be handled through Pinia and the centralized LocalStorage configuration.
 
 ---
 
-## 15. Components
+## 9. Component Rules
 
 Reusable components must be stored in:
 
@@ -564,9 +293,23 @@ Reusable components must be stored in:
 src/components/
 ```
 
-A component should be created when the same structure or visual behavior is reused or when extraction reduces duplication. Components must receive information through typed props and emit events when parent interaction is required.
+A component should be created when:
 
-The project must contain at least two genuinely reusable components. Recommended candidates include:
+- A structure is used in multiple views.
+- Visual behavior can be reused.
+- A section has a clearly independent visual responsibility.
+- Extraction reduces real duplication.
+
+Components must:
+
+- Receive data through typed props.
+- Communicate with parent components through typed events when appropriate.
+- Avoid modifying unrelated global state directly.
+- Avoid containing persistence logic.
+
+The project must contain at least two genuinely reusable components.
+
+Recommended candidates:
 
 ```text
 DataTable.vue
@@ -574,13 +317,13 @@ ChartCard.vue
 FilterSelect.vue
 ```
 
-Components must not be created only to divide a file without a clear reason.
+Components must not be created only to divide files without a clear responsibility.
 
 ---
 
-## 16. Routes
+## 10. Route Rules
 
-All routes must be defined in:
+All routes must be defined using Vue Router in:
 
 ```text
 src/router/index.ts
@@ -593,29 +336,27 @@ Every route must define:
 - `component`.
 - `meta.title`.
 
-Example:
+Authenticated routes must define:
 
 ```ts
-{
-  path: '/players',
-  name: 'players',
-  component: PlayersView,
-  meta: {
-    title: 'Players',
-    requiresAuth: true,
-  },
-}
+requiresAuth: true
 ```
 
-Use `<RouterLink />` for internal navigation. HTML anchor elements should only be used for external websites.
+Administrator-only routes must also define:
+
+```ts
+requiresAdmin: true
+```
+
+Use `<RouterLink />` for internal navigation. Use HTML anchor elements only for external websites.
 
 ---
 
-## 17. Approved Pages and Routes
+## 11. Approved Pages and Routes
 
-The application will initially contain 10 pages.
+The initial application will contain 10 functional pages.
 
-| Page | Route | Access | Data source |
+| Page | Route | Access | Domain source |
 | --- | --- | --- | --- |
 | Home | `/` | Public | Presentation |
 | Login | `/login` | Public | User |
@@ -623,40 +364,60 @@ The application will initially contain 10 pages.
 | Teams | `/teams` | Authenticated | Team |
 | Players | `/players` | Authenticated | Player and Team |
 | MatchStats | `/matches` | Authenticated | MatchStats and Team |
-| Statistics | `/statistics` | Authenticated | Calculated from Player and MatchStats |
-| Team Comparison | `/team-comparison` | Authenticated | Calculated from Team, Player, and MatchStats |
+| Statistics | `/statistics` | Authenticated | Derived from Player and MatchStats |
+| Team Comparison | `/team-comparison` | Authenticated | Derived from Team, Player, and MatchStats |
 | Admin User Management | `/admin/users` | Administrator | User CRUD |
 | Admin MatchStats Management | `/admin/match-stats` | Administrator | MatchStats CRUD |
 
-The project must contain a minimum of 7 pages and a maximum of 14 pages. Pages must not be created only to reach the minimum.
+The application must contain a minimum of 7 pages and a maximum of 14 pages.
+
+Pages must not be created only to reach the minimum requirement. Every page must provide real functionality and must be implementable from the approved UML model.
 
 ---
 
-## 18. Authentication and Authorization
+## 12. Authentication and Authorization Rules
 
-Authentication must use fictional User records initialized by the User seeder. Authentication information must be managed through:
+The application will use fictional User records initialized by the User seeder and stored in the application state.
+
+Authentication must be managed through:
 
 ```text
 AuthService.ts
 authstore.ts
 ```
 
-Login uses the canonical `email` and `password` properties. Administrator access is determined through `role`.
+Authentication must use the canonical User properties:
 
-Protected routes must use `requiresAuth` and administrator routes must use `requiresAdmin`. A Vue Router navigation guard must prevent unauthorized direct URL access. Hiding a navigation link is not sufficient.
+```text
+email
+password
+role
+```
 
-Administrator-only pages:
+The `role` property determines whether the authenticated User is an administrator.
+
+Authorization must be enforced through a global Vue Router navigation guard.
+
+Hiding a link or button is not sufficient. Unauthorized users must be prevented from accessing restricted pages through direct URLs.
+
+Administrator-only routes:
 
 ```text
 /admin/users
 /admin/match-stats
 ```
 
-Passwords must never represent real secrets, be displayed in tables, or be printed in logs.
+User passwords:
+
+- Must only be fictional credentials used for this educational project.
+- Must not be displayed in tables.
+- Must not be written to logs.
+- Must not represent real credentials.
+- Must never be included in screenshots or public documentation.
 
 ---
 
-## 19. Services
+## 13. Service Rules
 
 Services must be stored in:
 
@@ -664,25 +425,53 @@ Services must be stored in:
 src/services/
 ```
 
-Required services include:
+Required services:
 
 ```text
+AuthService.ts
 UserService.ts
 TeamService.ts
 PlayerService.ts
 MatchStatsService.ts
-AuthService.ts
 ```
 
-Services must handle data operations and business rules, including unique emails, valid Team relationships, different home and away Teams, valid integer statistics, referential integrity, and protection of the last administrator.
+Services must handle:
 
-Views must not know the internal details of persistence when that responsibility can be delegated.
+- Queries.
+- Entity creation.
+- Entity updates.
+- Entity deletion.
+- Business validation.
+- Relationship validation.
+- Reusable calculations.
+- Controlled access to stores.
+
+Relevant business validations include:
+
+- Unique User email.
+- Accepted User role.
+- Existing referenced Teams.
+- Different home Team and away Team.
+- Valid dates and datetimes.
+- Integer and non-negative statistical values.
+- Team referential integrity.
+- Protection against deleting or demoting the last administrator.
+
+Views must not know the internal details of persistence when that responsibility can be delegated to a service.
 
 ---
 
-## 20. Stores and LocalStorage
+## 14. Store Rules
 
-Global state must be managed with Pinia. Each store must have one specific responsibility:
+Global state must be managed with Pinia.
+
+Stores must be stored in:
+
+```text
+src/stores/
+```
+
+Required stores:
 
 ```text
 authstore.ts
@@ -692,27 +481,58 @@ playerstore.ts
 matchstatsstore.ts
 ```
 
-During the first project stage, LocalStorage acts as the application database. Persistence must be centralized and use a clearly defined key:
+Each store must manage one specific responsibility. A single store containing the entire application must not be created.
+
+Stores should primarily contain:
+
+- State.
+- State-specific getters.
+- State-specific actions.
+- Entity-specific CRUD operations.
+
+There must not be a `productstore.ts` because Product is not part of the approved domain model.
+
+---
+
+## 15. LocalStorage Rules
+
+During the first project stage, LocalStorage will act as the application database.
+
+Pinia state must remain synchronized with LocalStorage through centralized persistence logic.
+
+Use one clearly defined main key:
 
 ```text
 piniaState
 ```
 
-On startup:
+When the application starts:
 
 1. Search for existing state in LocalStorage.
-2. If it exists, validate and load it into Pinia.
-3. If it does not exist, run the seeders.
-4. Save seeded data to LocalStorage.
-5. Synchronize subsequent state changes.
+2. If state exists, validate and restore it into Pinia.
+3. If state does not exist, execute the seeders.
+4. Save the seeded state in LocalStorage.
+5. Synchronize later state changes automatically.
 
-Views must never access LocalStorage directly. Dates and datetimes must remain ISO strings unless converted for display.
+Views must not call:
+
+```ts
+localStorage.getItem();
+localStorage.setItem();
+localStorage.removeItem();
+```
+
+unless the operation belongs to the centralized persistence configuration.
+
+Only approved domain data and the required authentication session state may be persisted.
 
 ---
 
-## 21. Seeders
+## 16. Seeder Rules
 
-Seeder files must include:
+Initial fictional data must remain separate from views and services.
+
+Required seeders:
 
 ```text
 src/stores/userseeder.ts
@@ -721,52 +541,79 @@ src/stores/playerseeder.ts
 src/stores/matchstatsseeder.ts
 ```
 
+There must not be a `productseeder.ts` because Product is not part of the UML model.
+
 Seeders must:
 
-- Use only approved entities and fields.
-- Create valid Team, Player, and MatchStats relationships.
+- Use only approved entities and properties.
 - Use unique string identifiers.
 - Use valid ISO dates and datetimes.
-- Provide enough data to test authentication, permissions, filters, tables, charts, statistics, comparison, and CRUD operations.
+- Create valid Team and Player relationships.
+- Create valid home Team and away Team relationships.
+- Provide enough information to test all views.
 - Run only when initial LocalStorage data does not exist.
-- Never overwrite user data on each reload.
+- Never overwrite existing user data after a reload.
 
 ---
 
-## 22. Forms and Validation
+## 17. Form and Validation Rules
 
 Forms must use Vue reactive functionality.
 
+Prefer:
+
 ```vue
 <input v-model="name" />
+```
+
+For numeric values:
+
+```vue
 <input v-model.number="goals" type="number" />
 ```
 
-The view must construct a DTO and send it to the corresponding service. Forms must not request `id`, `createdAt`, or `updatedAt` during creation.
+Views must construct the appropriate DTO and send it to the corresponding service.
 
-Validation must cover applicable rules:
+Create forms must not request generated properties:
+
+```text
+id
+createdAt
+updatedAt
+```
+
+Forms must apply all relevant validation rules, including:
 
 - Required fields.
-- Valid and unique User email.
-- Accepted User roles.
-- Valid ISO dates.
-- Non-negative integers.
-- Valid referenced Teams.
-- Different home and away Teams.
-- Accepted Player statuses or positions when centrally defined.
+- Valid email format.
+- Unique User email.
+- Valid and accepted role.
+- Valid ISO date.
+- Non-negative integer values.
+- Valid Team relationships.
+- Different home Team and away Team.
 
 ---
 
-## 23. Filters, Tables, and Charts
+## 18. Filter Rules
 
-At least two pages must contain reactive filters, data tables, and Chart.js visualizations:
+At least two application pages must contain selectors that filter information reactively.
+
+The approved filtering pages are:
 
 ```text
 PlayersView.vue
 MatchStatsView.vue
 ```
 
-Filters must update without reloading, keep the original collection separate from filtered results, and avoid duplicated logic.
+Filters must:
+
+- Use reactive data.
+- Update results without reloading the page.
+- Keep the original collection separate from filtered results.
+- Avoid changing the original source data.
+- Avoid duplicating filtering logic when it can be reused.
+- Use only fields available in the UML model.
 
 Player filters may use:
 
@@ -786,93 +633,177 @@ date
 stadium
 ```
 
-Tables must use stable identifiers, clear headings, empty-state handling, and must not expose sensitive fields.
-
-Chart.js is mandatory. Charts must represent useful information derived from Player or MatchStats. A separate Statistics entity must not be created.
+The approved filtering pages must also contain a table and one or more Chart.js visualizations.
 
 ---
 
-## 24. Second Visual Library
+## 19. Table Rules
 
-The project must use at least two visual JavaScript libraries. Chart.js is mandatory. The second library must:
+Tables must be used for structured information.
 
-- Provide functionality actually used by the project.
-- Be compatible with Vue 3.
-- Avoid unnecessary duplication.
-- Be understood by the team.
-- Be approved and registered in the project.
+When multiple views require similar table behavior, a reusable component should be created:
+
+```text
+src/components/DataTable.vue
+```
+
+Tables must:
+
+- Receive properly typed data.
+- Use stable string identifiers as keys.
+- Display clear headings.
+- Handle empty results.
+- Remain usable on smaller screens.
+- Avoid displaying sensitive information.
+
+User tables must never display passwords.
 
 ---
 
-## 25. Environment Variables
+## 20. Chart and Statistics Rules
 
-Environment-dependent values must be stored as environment variables:
+Chart.js is mandatory.
+
+Charts must represent useful information and must not be used only as decoration.
+
+If multiple charts share structure or behavior, create a reusable component:
+
+```text
+src/components/ChartCard.vue
+```
+
+Player statistics may be derived from:
+
+- Matches played.
+- Minutes played.
+- Goals.
+- Assists.
+- Cards.
+- Fouls.
+- Passes.
+- Key passes.
+- Shots.
+- Tackles.
+- Interceptions.
+- Dribbles.
+- Duels.
+
+Team and match statistics may be derived from MatchStats:
+
+- Goals by Team.
+- Home, draw, and away result distribution.
+- Goals over time.
+- Attendance by match.
+- Matches played by Team.
+- Wins, draws, and losses.
+- Goals for and goals against.
+
+Every displayed statistic must be traceable to Player or MatchStats data.
+
+A separate Statistics entity must not be created or persisted.
+
+---
+
+## 21. Administrator CRUD Rules
+
+The project must contain at least two administrator-only pages.
+
+### Admin User Management
+
+Route:
+
+```text
+/admin/users
+```
+
+This page must implement CRUD for the canonical User model through UserService and the User store.
+
+It must:
+
+- Validate email uniqueness.
+- Validate role values.
+- Avoid displaying passwords.
+- Prevent deletion or demotion of the last administrator.
+- Avoid adding `isActive` or permission properties not present in the UML model.
+
+### Admin MatchStats Management
+
+Route:
+
+```text
+/admin/match-stats
+```
+
+This page must implement CRUD for the canonical MatchStats model through MatchStatsService and the MatchStats store.
+
+It must:
+
+- Select existing Teams.
+- Require different home and away Teams.
+- Validate non-negative integer goals and attendance.
+- Validate date and stadium.
+- Persist changes through Pinia.
+- Avoid adding competition, season, match status, or referee fields.
+
+---
+
+## 22. Visual Library Rules
+
+The project must use at least two JavaScript libraries related to visual elements.
+
+The first library is mandatory:
+
+```text
+Chart.js
+```
+
+The second library must be selected by the team according to a real project requirement.
+
+Before adding it, verify that:
+
+- It provides functionality that will actually be used.
+- It is compatible with Vue 3.
+- It does not unnecessarily duplicate existing functionality.
+- The team understands its use.
+- Its installation is approved and registered.
+
+---
+
+## 23. Environment Variable Rules
+
+Environment-dependent configuration must use environment variables.
+
+Example:
 
 ```env
 VITE_APP_NAME=FootballDashboard
-VITE_API_URL=http://localhost:3000
 ```
 
-Access them through:
+Access variables through:
 
 ```ts
 import.meta.env.VITE_APP_NAME
 ```
 
-Real passwords, private tokens, credentials, or secrets must never be committed. `VITE_API_URL` should only be added when an actual approved external integration exists.
+The repository must never contain:
+
+- Real passwords.
+- Private tokens.
+- Private API keys.
+- Production secrets.
+- Real user credentials.
+
+An API URL must not be introduced unless an external integration has actually been approved.
 
 ---
 
-## 26. Recommended Structure
+## 24. GitHub Projects Rules
 
-```text
-src/
-├── assets/
-├── components/
-├── constants/
-├── dtos/
-├── interfaces/
-├── router/
-│   └── index.ts
-├── services/
-├── stores/
-├── views/
-├── App.vue
-├── main.ts
-└── PiniaConfig.ts
-```
+GitHub Projects is the official tool for managing team work.
 
-Additional directories may be created when a clear responsibility justifies them.
+Every development task must be registered before implementation begins.
 
----
-
-# Global Project Instructions
-
-## 27. Architecture
-
-```text
-Vue.js 3
-   ↓
-SPA / CSR
-   ↓
-Vue Router
-   ↓
-Views + Components
-   ↓
-Services
-   ↓
-Pinia
-   ↓
-LocalStorage
-```
-
-No external database will be implemented during the first stage. Views and components must not bypass the responsibilities established by this architecture.
-
----
-
-## 28. GitHub Projects
-
-Every development task must exist in GitHub Projects before implementation begins. Each task must contain:
+Each task must contain:
 
 - A clear title.
 - A complete description.
@@ -882,7 +813,7 @@ Every development task must exist in GitHub Projects before implementation begin
 - An area.
 - A work type.
 - Acceptance criteria.
-- A relationship to the functionality being implemented.
+- A relationship to the feature being implemented.
 
 Workflow states:
 
@@ -894,55 +825,72 @@ In Review
 Done
 ```
 
-- **Backlog:** identified but not yet approved or prioritized.
-- **Todo:** approved and ready to begin.
-- **In Progress:** actively being implemented.
-- **In Review:** implementation completed and awaiting review.
-- **Done:** implemented, reviewed, tested, and compliant.
+### Backlog
 
-New repository issues must be automatically added to the project with `Backlog` as their initial status.
+Work has been identified but has not yet been approved or prioritized.
+
+### Todo
+
+Work has been approved and is ready to begin.
+
+### In Progress
+
+A team member is actively implementing the task.
+
+### In Review
+
+Implementation is complete and awaiting review.
+
+### Done
+
+The task has been implemented, reviewed, tested, and confirmed to comply with project rules.
+
+New repository issues must be automatically added to GitHub Projects with `Backlog` as their initial status.
 
 ---
 
-## 29. Before Starting a Task
+## 25. Before Starting a Task
+
+Before programming begins, the team member must:
 
 1. Find the task in GitHub Projects.
-2. Confirm that it is consistent with the class diagram.
-3. Confirm that it is approved.
-4. Assign yourself as responsible.
-5. Change its status to `In Progress`.
-6. Review this documentation.
-7. Identify the files to modify.
-8. Check for reusable components, services, stores, and functions.
-9. Identify affected domain entities.
+2. Confirm that it is consistent with the UML diagram.
+3. Confirm that it is approved for development.
+4. Assign themselves as responsible.
+5. Change the status to `In Progress`.
+6. Review the Programming Style Guide and Programming Rules.
+7. Identify the files that will be modified.
+8. Check whether reusable components, services, stores, or functions exist.
+9. Identify the affected UML entities and relationships.
 10. Confirm that no unapproved property or entity is required.
 
-If a task contradicts the class diagram, implementation must pause until the model is reviewed.
+If the task contradicts the UML diagram, implementation must stop until the model is reviewed.
 
 ---
 
-## 30. Before a Push
+## 26. Before a Push
 
-Verify that:
+Before performing a `push`, verify that:
 
 - The project runs correctly.
 - There are no TypeScript compilation errors.
 - There are no unused imports.
 - No unnecessary `any` values remain.
-- Function contracts are typed.
+- Functions have correctly typed contracts.
 - Existing logic has not been duplicated.
 - Views delegate logic to services and stores.
 - Views do not access LocalStorage directly.
-- Routes and guards work correctly.
+- Routes are correctly declared.
+- Route guards work correctly.
 - Internal navigation uses `RouterLink`.
 - Naming conventions are respected.
-- The implementation matches the class diagram.
-- No unapproved entity or property was introduced.
-- Entity relationships remain valid.
-- Restricted routes prevent direct unauthorized access.
-- Data persists after reload.
-- The GitHub task is updated.
-- Files were formatted with Prettier.
+- The implementation remains consistent with the UML model.
+- No unapproved entity or property has been introduced.
+- Relationships remain valid.
+- Restricted pages prevent direct unauthorized access.
+- Data persists after reloading.
+- The corresponding GitHub task has been updated.
+- Files have been formatted with Prettier.
 
 Finally, run:
 
@@ -954,29 +902,71 @@ Then test the application again before pushing.
 
 ---
 
-## 31. Code Review
+## 27. Code Review Rules
 
-Reviewers must use this guide and the approved class diagram as objective references. Feedback must identify the violated rule instead of relying only on personal preference.
+Reviewers must use the UML diagram, Programming Style Guide, and Programming Rules as objective references.
+
+Review comments must identify the violated rule instead of relying only on personal preference.
 
 Example:
 
 > This change accesses LocalStorage directly from a view. According to the LocalStorage rules, persistence must be centralized through Pinia. Please move this responsibility before integration.
 
-Another example:
+Example related to the UML model:
 
-> This change adds a `competition` property to MatchStats. That property is not part of the approved class diagram. Please remove it or request a formal model update.
+> This change adds a `competition` property to MatchStats. That property is not part of the approved UML diagram. Please remove it or request a formal model update before continuing.
 
-A Pull Request must not be approved while it introduces compilation errors, breaks relationships, bypasses authorization, adds unapproved fields, duplicates persistence logic, exposes passwords, or fails its acceptance criteria.
+A Pull Request must not be approved when it:
+
+- Introduces compilation errors.
+- Breaks an entity relationship.
+- Bypasses route authorization.
+- Adds unapproved properties.
+- Creates an unapproved persisted entity.
+- Duplicates persistence logic.
+- Exposes User passwords.
+- Fails the task acceptance criteria.
 
 ---
 
-## 32. Consistency Rule
+## 28. Consistency Rule
 
 When several solutions are technically correct, prefer:
 
 1. The solution used in the course tutorials.
-2. The solution already used by the project.
-3. The solution that best preserves consistency with the class diagram.
+2. The solution currently used by the project.
+3. The solution that preserves consistency with the UML diagram.
 4. The simplest solution appropriate for the project scope.
 
 A more complex architecture must not be introduced only because it is common in larger enterprise projects.
+
+The priority is clean, coherent, understandable, properly typed, and UML-consistent code.
+
+---
+
+# Minimum Feature Completion Checklist
+
+- [ ] A corresponding task exists in GitHub Projects.
+- [ ] The task has an assignee.
+- [ ] The task was marked `In Progress` during development.
+- [ ] The implementation is consistent with the UML diagram.
+- [ ] Only User, Team, Player, and MatchStats are persisted domain entities.
+- [ ] No unapproved property was introduced.
+- [ ] The code uses TypeScript.
+- [ ] There is no unnecessary `any`.
+- [ ] All entity identifiers use `string`.
+- [ ] Dates and datetimes use the agreed ISO representation.
+- [ ] Integer values are validated.
+- [ ] Entity relationships remain valid.
+- [ ] Views, components, services, and stores respect their responsibilities.
+- [ ] Routes work correctly.
+- [ ] Restricted routes enforce permissions.
+- [ ] Data remains after reloading.
+- [ ] Seeders do not overwrite existing information.
+- [ ] Reusable components do not duplicate logic.
+- [ ] Statistics are derived from Player and MatchStats.
+- [ ] User passwords are not exposed.
+- [ ] `npm run format` was executed.
+- [ ] The application was tested before the push.
+- [ ] The Pull Request was reviewed.
+- [ ] The task moved to `In Review` or `Done` as appropriate.

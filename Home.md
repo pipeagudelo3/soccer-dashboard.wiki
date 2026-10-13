@@ -1,23 +1,25 @@
-# Football Dashboard
+# Soccer Dashboard Wiki
 
-Football Dashboard is a web application developed with Vue.js 3 for accessing, organizing, and visualizing information related to football teams, players, matches, and statistics.
+Documentación oficial del proyecto académico Soccer Dashboard.
 
-The project is being developed as a Single-Page Application (SPA) using TypeScript, Vue Router, Pinia, and LocalStorage. The application will also include data visualizations using Chart.js and a second charting library selected by the team.
+Repositorio: <https://github.com/pipeagudelo3/soccer-dashboard>
 
-## Team Members
+## Documentación vigente
 
-* Felipe Agudelo — Architect
-* José Miguel Sanchez — Developer
-* Juan Pablo Corena — Developer
+- [Entregable 2](Deliverable-2.md): alcance full stack, tecnologías, diagramas, responsabilidades y flujos.
+- [Guía de estilo de programación](Programming-Style-Guide.md): herramientas de formato/análisis, convenciones y comandos.
+- [Reglas de programación](Programming-Rules.md): responsabilidades obligatorias y prohibidas por capa.
+- [Estado, persistencia y seeders](State-Persistence-and-Seeding.md): Pinia en memoria, SQLite, LocalStorage legado y seed CLI.
 
-## Documentation
+## Fuentes de diagramas
 
-* Deliverable
-* Programming Style Guide
-* Programming Rules
+- [Modelo de dominio](../diagrams/domain-class-diagram.mmd)
+- [Arquitectura general](../diagrams/system-architecture.mmd)
+- [Arquitectura frontend](../diagrams/frontend-architecture.mmd)
+- [Arquitectura backend](../diagrams/backend-architecture.mmd)
 
-## Repository
+## Estado de la documentación anterior
 
-Public project repository:
+Las páginas de la primera entrega que presentan Pinia/LocalStorage como base de datos, stores de dominio, seeders frontend o `PiniaConfig.ts` son históricas y no describen la implementación actual.
 
-https://github.com/pipeagudelo3/dashboard-futbol
+La fuente versionada en `docs/wiki` debe aprobarse mediante Pull Request antes de copiarse a la Wiki de GitHub.
